@@ -455,7 +455,9 @@ ul, ol { padding: 0; list-style: none; }
   99% { opacity: 1; -webkit-mask-position: 0 0; mask-position: 0 0; -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 40%, transparent 60%); mask-image: linear-gradient(to bottom, #000 0%, #000 40%, transparent 60%); }
   100% { opacity: 1; -webkit-mask-image: none; mask-image: none; }
 }
-.hero-a__line, .ink-line { display: block; -webkit-mask-size: 100% 250%; mask-size: 100% 250%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; animation: ink-soft 3s cubic-bezier(0.33, 0, 0.2, 1) 0.6s both; }
+.hero-a__line, .ink-line { display: block; -webkit-mask-size: 100% 250%; mask-size: 100% 250%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
+/* ファーストビューの見出しだけ、読み込み直後に動かす（.ink-line はスクロールで画面に入ってから） */
+.hero-a__line { animation: ink-soft 3s cubic-bezier(0.33, 0, 0.2, 1) 0.6s both; }
 .hero-a__line + .hero-a__line { animation-delay: 1.5s; }
 .hero-a__lead { animation: quiet-in 2s ease 2.8s both; }
 /* 下層ページの見出しは、リード文と同じくふわっと現れる */
