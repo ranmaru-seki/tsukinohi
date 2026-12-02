@@ -66,7 +66,13 @@ const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
             if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
           });
         }, { rootMargin: '0px 0px -12% 0px' });
-        targets.forEach(function (el) { io.observe(el); });
+        // コンセプトのように順番に見せる箇所は、画面の下3割より上まで来てから始める（開いた直後に始まって見逃さないように）
+        var ioSeq = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) { e.target.classList.add('is-in'); ioSeq.unobserve(e.target); }
+          });
+        }, { rootMargin: '0px 0px -30% 0px' });
+        targets.forEach(function (el) { (el.classList.contains('seq') ? ioSeq : io).observe(el); });
       })();
     </script>
   </body>
