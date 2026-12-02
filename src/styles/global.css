@@ -362,17 +362,17 @@ ul, ol { padding: 0; list-style: none; }
 .shelf-a__title { font-size: 18px; font-weight: 600; letter-spacing: 0.12em; line-height: 1.7; }
 .shelf-a__text { font-size: 14px; color: var(--text-sub); }
 
-/* お約束：席に置いた小さなカードのように、生成りの紙に縦組み */
+/* お約束：背景に近い暗い色のカードを、二重の細い枠線だけで見せる */
 .rules-card-wrap { padding-block: 56px 8px; display: flex; justify-content: center; }
-.rules-card { width: 100%; max-width: 880px; background: #c9c0ae; color: #34302b; padding: 12px; box-shadow: 0 8px 28px rgba(0, 0, 0, 0.22); }
-.rules-card__inner { border: 1px solid rgba(80, 70, 58, 0.35); padding: 44px 48px; display: flex; flex-direction: row-reverse; gap: 40px; justify-content: center; }
+.rules-card { width: 100%; max-width: 880px; background: #272a32; color: var(--text); padding: 10px; border: 1px solid var(--line); }
+.rules-card__inner { border: 1px solid rgba(230, 223, 208, 0.18); padding: 44px 48px; display: flex; flex-direction: row-reverse; gap: 40px; justify-content: center; }
 .rules-card__title { writing-mode: vertical-rl; font-size: 22px; font-weight: 400; letter-spacing: 0.2em; line-height: 1.8; }
 .rules-card__list { writing-mode: vertical-rl; height: 340px; display: flex; flex-direction: column; gap: 32px; }
-.rules-card__item { padding-left: 32px; border-left: 1px solid rgba(80, 70, 58, 0.22); }
+.rules-card__item { padding-left: 32px; border-left: 1px solid rgba(230, 223, 208, 0.12); }
 .rules-card__item:last-child { padding-left: 0; border-left: 0; }
-.rules-card__name { font-size: 17px; font-weight: 600; color: #6a4529; letter-spacing: 0.15em; line-height: 1.9; }
-.rules-card__text { font-size: 14px; letter-spacing: 0.08em; line-height: 2; }
-.rules-card__sign { writing-mode: vertical-rl; align-self: flex-end; font-size: 13px; color: #5e564b; letter-spacing: 0.2em; }
+.rules-card__name { font-size: 17px; font-weight: 600; color: var(--accent); letter-spacing: 0.15em; line-height: 1.9; }
+.rules-card__text { font-size: 14px; color: var(--text-sub); letter-spacing: 0.08em; line-height: 2; }
+.rules-card__sign { writing-mode: vertical-rl; align-self: flex-end; font-size: 13px; color: var(--text-sub); letter-spacing: 0.2em; }
 
 /* ご案内 */
 .access-a { padding-block: 48px 8px; }
@@ -406,7 +406,7 @@ ul, ol { padding: 0; list-style: none; }
   .rules-card__title, .rules-card__list, .rules-card__sign { writing-mode: horizontal-tb; height: auto; }
   .rules-card__title { font-size: 19px; }
   .rules-card__list { gap: 0; }
-  .rules-card__item, .rules-card__item:last-child { padding: 14px 0; border-left: 0; border-top: 1px solid rgba(80, 70, 58, 0.22); }
+  .rules-card__item, .rules-card__item:last-child { padding: 14px 0; border-left: 0; border-top: 1px solid rgba(230, 223, 208, 0.12); }
   .rules-card__sign { align-self: flex-end; }
 }
 @media (max-width: 599px) {
