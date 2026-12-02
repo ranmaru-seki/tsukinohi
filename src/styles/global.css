@@ -268,6 +268,7 @@ ul, ol { padding: 0; list-style: none; }
 /* 縦書き見出しのセクション */
 .vsec { display: flex; flex-direction: row-reverse; flex-wrap: wrap; gap: 40px; align-items: flex-start; padding-block: 48px 8px; }
 .vsec__title { font-size: 30px; font-weight: 600; letter-spacing: 0.3em; line-height: 1.6; }
+.vsec__more { align-self: flex-start; }
 .vsec__body { flex: 1 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
 
 /* コンセプト */
@@ -322,6 +323,12 @@ ul, ol { padding: 0; list-style: none; }
   .concept-a__text { gap: 24px; }
   .concept-a__body { margin-top: 32px; height: 300px; font-size: 15px; }
   .concept-a__photo { height: 260px; }
+  /* スマホ：縦書きのコンセプト文とリンク類は中央に */
+  .concept-a__text { width: 100%; justify-content: center; }
+  .concept-a__figure { align-items: center; text-align: center; }
+  .vsec__more { align-self: center; }
+  /* スマホ：お席のカードは縦一列に */
+  .seat-grid { grid-template-columns: 1fr; }
   .colophon { padding: 20px; }
   .colophon__dl { grid-template-columns: 64px 1fr; }
 }
@@ -396,6 +403,7 @@ ul, ol { padding: 0; list-style: none; }
   .page-a__title { font-size: 30px; letter-spacing: 0.2em; }
   .page-a__lead { margin-top: 40px; font-size: 13px; }
   .shelf-a__photo { height: 280px; }
+  .next-a__list { grid-template-columns: 1fr; }
   .next-a__list li + li { border-left: 0; border-top: 1px solid var(--line); }
   .next-a__link { padding: 16px 4px; }
 }
@@ -445,12 +453,12 @@ ul, ol { padding: 0; list-style: none; }
   100% { opacity: 1; -webkit-mask-image: none; mask-image: none; }
 }
 .hero-a__line, .ink-line { display: block; -webkit-mask-size: 100% 250%; mask-size: 100% 250%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; animation: ink-soft 3s cubic-bezier(0.33, 0, 0.2, 1) 0.6s both; }
-.hero-a__line + .hero-a__line { animation-delay: 2.2s; }
-.hero-a__lead { animation: quiet-in 2s ease 4.2s both; }
+.hero-a__line + .hero-a__line { animation-delay: 1.5s; }
+.hero-a__lead { animation: quiet-in 2s ease 3.6s both; }
 /* 下層ページの見出しは、リード文と同じくふわっと現れる */
 .page-a__title { animation: quiet-in 1.6s ease 0.5s both; }
 .page-a__lead { animation: quiet-in 1.6s ease 1.3s both; }
-.hero-a__hours { animation: quiet-in 2s ease 5s both; }
+.hero-a__hours { animation: quiet-in 2s ease 4.4s both; }
 
 .js .page-rule { transform: scaleX(0); transform-origin: right center; transition: transform 1.2s cubic-bezier(0.45, 0, 0.25, 1); }
 .js .page-rule.is-in { transform: scaleX(1); }
@@ -459,10 +467,10 @@ ul, ol { padding: 0; list-style: none; }
 
 /* トップのコンセプト：見出し1行目 → 2行目 → 本文 → 写真 の順に、ファーストビューと同じにじみ方で */
 .js .seq .ink-line, .js .seq .concept-a__body, .js .seq .concept-a__figure { opacity: 0; }
-.js .seq.is-in .ink-line { animation: ink-soft 3s cubic-bezier(0.33, 0, 0.2, 1) 0.3s both; }
-.js .seq.is-in .ink-line + .ink-line { animation-delay: 1.9s; }
-.js .seq.is-in .concept-a__body { animation: quiet-in 2s ease 3.6s both; }
-.js .seq.is-in .concept-a__figure { animation: quiet-in 2s ease 4.6s both; }
+.js .seq.is-in .ink-line { animation: ink-soft 2s cubic-bezier(0.33, 0, 0.2, 1) 0.2s both; }
+.js .seq.is-in .ink-line + .ink-line { animation-delay: 0.9s; }
+.js .seq.is-in .concept-a__body { animation: quiet-in 1.4s ease 2.2s both; }
+.js .seq.is-in .concept-a__figure { animation: quiet-in 1.4s ease 2.9s both; }
 
 /* 中身を順番に出す（カードは左から、手紙は一行ずつ）。--i は JS で振る */
 .letter__line { display: block; }
