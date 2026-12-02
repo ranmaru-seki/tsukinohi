@@ -1,16 +1,19 @@
 ---
-// ページ下の回遊リンク（今いるページは除く）
+// ページ下の回遊リンク（今いるページは除く）。細い罫で区切った一行の目次
 import { nav } from '../data/site';
 const path = Astro.url.pathname;
-const links = nav.filter((item) => !path.startsWith(item.href));
+const pages = [{ href: '/', label: 'トップ', desc: '本と珈琲と、静かな夜' }, ...nav];
+const links = pages.filter((item) => (item.href === '/' ? path !== '/' : !path.startsWith(item.href)));
 ---
 <nav class="container next-a" aria-label="ほかのページ">
-  <div class="page-rule"></div>
-  <p class="next-a__label">ほかのページ</p>
   <ul class="next-a__list">
-    <li><a href="/" class="next-a__link">トップ</a></li>
     {links.map((item) => (
-      <li><a href={item.href} class="next-a__link">{item.label}</a></li>
+      <li>
+        <a href={item.href} class="next-a__link">
+          <span class="next-a__label">{item.label}</span>
+          <span class="next-a__desc">{item.desc}</span>
+        </a>
+      </li>
     ))}
   </ul>
 </nav>

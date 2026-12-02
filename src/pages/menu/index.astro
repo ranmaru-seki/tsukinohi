@@ -3,10 +3,9 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
 import MenuList from '../../components/MenuList.astro';
 import NextLinks from '../../components/NextLinks.astro';
-import { shop } from '../../data/site';
 ---
 <BaseLayout title="お品書き" description="月ノ灯のお品書き。夜でも飲みやすい珈琲、甘さ控えめの夜の甘いもの、少しだけのお酒。">
-  <PageHero title="お品書き" image="/images/hero.webp" position="60% 50%" text={`ご注文は${shop.lastOrder.replace('L.O. ', '')}まで。価格はすべて税込です。`} />
+  <PageHero title="お品書き" image="/images/hero.webp" position="60% 50%" lines={['ご注文は、深夜一時半まで。', '価格はすべて税込です。']} />
   <MenuList />
   <NextLinks />
 </BaseLayout>

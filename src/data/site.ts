@@ -17,9 +17,9 @@ export const shop = {
 };
 
 export const nav = [
-  { href: '/menu/', label: 'お品書き', en: 'MENU' },
-  { href: '/books/', label: '本と過ごし方', en: 'BOOKS' },
-  { href: '/access/', label: 'ご案内', en: 'ACCESS' },
+  { href: '/menu/', label: 'お品書き', desc: '夜の珈琲と、甘いもの' },
+  { href: '/books/', label: '本と過ごし方', desc: '千冊の本と、お約束' },
+  { href: '/access/', label: 'ご案内', desc: '場所と営業時間' },
 ];
 
 export type MenuItem = { name: string; price: string; note?: string };
@@ -79,7 +79,7 @@ export const seats = [
 export const rules = [
   { title: '会話は小声で', text: '本を読んでいる方もいます。おしゃべりはささやく程度にお願いします。' },
   { title: '通話はご遠慮ください', text: 'お電話は階段の踊り場でどうぞ。' },
-  { title: '2名様まで', text: '静かに過ごしていただくため、3名様以上のご来店はお断りしています。' },
+  { title: '二名様まで', text: '静かに過ごしていただくため、三名様以上のご来店はお断りしています。' },
   { title: '本はやさしく', text: '店内の本はどれでも自由に。読み終わったら元の棚へ戻してください。' },
 ];
 

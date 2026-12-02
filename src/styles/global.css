@@ -338,10 +338,7 @@ ul, ol { padding: 0; list-style: none; }
 .page-a__inner { position: relative; z-index: 1; width: 100%; display: flex; flex-direction: row-reverse; padding-block: 48px; text-shadow: 0 1px 14px rgba(0, 0, 0, 0.55); }
 .page-a__head { display: flex; flex-direction: row-reverse; gap: 28px; }
 .page-a__title { writing-mode: vertical-rl; font-size: clamp(34px, 4vw, 48px); font-weight: 600; letter-spacing: 0.25em; line-height: 1.6; }
-.page-a__lead { writing-mode: vertical-rl; margin-top: 64px; height: 240px; color: #d6cfc0; letter-spacing: 0.12em; line-height: 2.2; }
-.breadcrumb-a ol { display: flex; gap: 8px; padding-top: 16px; font-size: 13px; color: var(--text-sub); }
-.breadcrumb-a li + li::before { content: '／'; margin-right: 8px; color: var(--mute); }
-.breadcrumb-a a { color: var(--text-sub); }
+.page-a__lead { writing-mode: vertical-rl; margin-top: 64px; color: #d6cfc0; letter-spacing: 0.12em; line-height: 2.2; }
 .section-404 { padding-block: 64px; }
 .section-404 .page-a__head { justify-content: flex-start; }
 
@@ -365,20 +362,30 @@ ul, ol { padding: 0; list-style: none; }
 .shelf-a__title { font-size: 18px; font-weight: 600; letter-spacing: 0.12em; line-height: 1.7; }
 .shelf-a__text { font-size: 14px; color: var(--text-sub); }
 
-/* お約束 */
-.rules-a { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 0 40px; }
-.rules-a__item { padding-block: 18px; border-top: 1px solid var(--line); }
-.rules-a__title { font-size: 18px; font-weight: 600; color: var(--accent); letter-spacing: 0.12em; line-height: 1.7; }
-.rules-a__text { font-size: 14px; color: var(--text-sub); }
+/* お約束：席に置いた小さなカードのように、生成りの紙に縦組み */
+.rules-card-wrap { padding-block: 56px 8px; display: flex; justify-content: center; }
+.rules-card { width: 100%; max-width: 920px; background: #e6dfd0; color: #2a2622; padding: 14px; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35); }
+.rules-card__inner { border: 1px solid #8a7f6e; padding: 44px 48px; display: flex; flex-direction: row-reverse; gap: 40px; justify-content: center; }
+.rules-card__title { writing-mode: vertical-rl; font-size: 26px; font-weight: 600; letter-spacing: 0.2em; line-height: 1.8; }
+.rules-card__list { writing-mode: vertical-rl; height: 340px; display: flex; flex-direction: column; gap: 32px; }
+.rules-card__item { padding-left: 32px; border-left: 1px solid #c9bfab; }
+.rules-card__item:last-child { padding-left: 0; border-left: 0; }
+.rules-card__name { font-size: 18px; font-weight: 700; color: #9a4f17; letter-spacing: 0.15em; line-height: 1.9; }
+.rules-card__text { font-size: 14px; letter-spacing: 0.08em; line-height: 2; }
+.rules-card__sign { writing-mode: vertical-rl; align-self: flex-end; font-size: 13px; color: #6b6153; letter-spacing: 0.2em; }
 
 /* ご案内 */
 .access-a { padding-block: 48px 8px; }
 
-/* ほかのページへ */
-.next-a { padding-block: 8px 72px; }
-.next-a__label { margin-top: 32px; font-size: 13px; color: var(--text-sub); letter-spacing: 0.15em; }
-.next-a__list { display: flex; flex-wrap: wrap; gap: 4px 40px; margin-top: 8px; }
-.next-a__link { display: inline-flex; align-items: center; min-height: 48px; font-size: 22px; letter-spacing: 0.15em; text-underline-offset: 8px; }
+/* ほかのページへ：細い罫で区切った一行の目次 */
+.next-a { padding-block: 16px 64px; }
+.next-a__list { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); border-block: 1px solid var(--line); }
+.next-a__list li + li { border-left: 1px solid var(--line); }
+.next-a__link { display: flex; flex-direction: column; gap: 2px; padding: 20px 24px; color: var(--text); text-decoration: none; transition: background 0.2s; }
+.next-a__link:hover { color: var(--text); background: rgba(242, 166, 90, 0.06); }
+.next-a__label { font-size: 16px; letter-spacing: 0.15em; }
+.next-a__link:hover .next-a__label { color: var(--accent); }
+.next-a__desc { font-size: 12px; color: var(--text-sub); letter-spacing: 0.08em; }
 
 @media (max-width: 599px) {
   .page-a { min-height: 320px; }
@@ -386,7 +393,22 @@ ul, ol { padding: 0; list-style: none; }
   .page-a__inner { justify-content: center; padding-block: 32px; }
   .page-a__head { gap: 18px; }
   .page-a__title { font-size: 30px; letter-spacing: 0.2em; }
-  .page-a__lead { margin-top: 40px; height: 220px; font-size: 14px; }
+  .page-a__lead { margin-top: 40px; font-size: 13px; }
   .shelf-a__photo { height: 280px; }
-  .next-a__link { font-size: 18px; }
+  .next-a__list li + li { border-left: 0; border-top: 1px solid var(--line); }
+  .next-a__link { padding: 16px 4px; }
+}
+
+/* お約束のカード：iPad以下は縦組みだと幅が足りないので横組みに */
+@media (max-width: 1023px) {
+  .rules-card { padding: 10px; }
+  .rules-card__inner { flex-direction: column; padding: 28px 22px; gap: 20px; }
+  .rules-card__title, .rules-card__list, .rules-card__sign { writing-mode: horizontal-tb; height: auto; }
+  .rules-card__title { font-size: 21px; }
+  .rules-card__list { gap: 0; }
+  .rules-card__item, .rules-card__item:last-child { padding: 14px 0; border-left: 0; border-top: 1px solid #c9bfab; }
+  .rules-card__sign { align-self: flex-end; }
+}
+@media (max-width: 599px) {
+  .rules-card__inner { padding: 24px 18px; }
 }

@@ -2,12 +2,13 @@
 // 下層ページの見出し。トップと同じく写真を背景に、右から縦組みで読ませる
 interface Props {
   title: string;
-  text?: string;
+  /** 縦書きのリード文。改行したい位置で行ごとに分けて渡す（数字は漢数字にすると縦でも読みやすい） */
+  lines?: string[];
   /** 背景写真（public/images/ 以下） */
   image: string;
   position?: string;
 }
-const { title, text, image, position = '50% 50%' } = Astro.props;
+const { title, lines = [], image, position = '50% 50%' } = Astro.props;
 ---
 <section class="page-a">
   <div class="page-a__bg" aria-hidden="true">
@@ -16,13 +17,11 @@ const { title, text, image, position = '50% 50%' } = Astro.props;
   <div class="container page-a__inner">
     <div class="page-a__head">
       <h1 class="page-a__title">{title}</h1>
-      {text && <p class="page-a__lead">{text}</p>}
+      {lines.length > 0 && (
+        <p class="page-a__lead">
+          {lines.map((line, i) => <>{i > 0 && <br />}{line}</>)}
+        </p>
+      )}
     </div>
   </div>
 </section>
-<nav class="container breadcrumb-a" aria-label="パンくずリスト">
-  <ol>
-    <li><a href="/">トップ</a></li>
-    <li aria-current="page">{title}</li>
-  </ol>
-</nav>
