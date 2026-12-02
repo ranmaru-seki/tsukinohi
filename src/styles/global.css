@@ -420,3 +420,9 @@ ul, ol { padding: 0; list-style: none; }
 @media (max-width: 599px) {
   .toc__card { padding: 22px 20px 16px; }
 }
+
+/* お品書きページ：ページ上部の写真と最初の区分の間をゆったりとる */
+.vsec.vsec--first { padding-top: 88px; }
+@media (max-width: 599px) {
+  .vsec.vsec--first { padding-top: 64px; }
+}

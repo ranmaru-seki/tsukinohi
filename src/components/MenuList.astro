@@ -5,8 +5,8 @@ import Photo from './Photo.astro';
 ---
 {menu.map((group, i) => (
   <>
-    <div class="container"><div class="page-rule"></div></div>
-    <section class="container vsec">
+    {i > 0 && <div class="container"><div class="page-rule"></div></div>}
+    <section class={i === 0 ? 'container vsec vsec--first' : 'container vsec'}>
       <h2 class="vsec__title vertical">{group.title}</h2>
       <div class="vsec__body">
         <div class="menu-a">
