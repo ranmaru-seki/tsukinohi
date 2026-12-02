@@ -366,7 +366,7 @@ ul, ol { padding: 0; list-style: none; }
 .letter-wrap { padding-block: 56px 8px; display: flex; justify-content: center; }
 .letter {
   --line-gap: 40px;
-  writing-mode: vertical-rl; height: 400px; max-width: 100%; overflow-x: auto;
+  writing-mode: vertical-rl; height: 480px; max-width: 100%; overflow-x: auto;
   padding: 48px 56px; border: 1px solid var(--line); outline: 1px solid rgba(230, 223, 208, 0.08); outline-offset: -10px;
   font-family: 'Klee One', var(--font); font-size: 16px; line-height: var(--line-gap); letter-spacing: 0.12em; color: var(--text);
 }
