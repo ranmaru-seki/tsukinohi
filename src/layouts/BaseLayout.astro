@@ -52,7 +52,7 @@ const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
       (function () {
         if (!document.documentElement.classList.contains('js')) return;
         var targets = document.querySelectorAll('main .page-rule, main > section.container, main > nav.next-a, main > p.nombre');
-        targets.forEach(function (el) { if (!el.classList.contains('page-rule')) el.classList.add('reveal'); });
+        targets.forEach(function (el) { if (!el.classList.contains('page-rule') && !el.classList.contains('seq')) el.classList.add('reveal'); });
         // カード類は左から順番に、手紙は右の行から一行ずつ
         var groups = document.querySelectorAll('main .toc--cards, main .seat-grid, main .colophon-wrap, main .letter');
         groups.forEach(function (g) {
