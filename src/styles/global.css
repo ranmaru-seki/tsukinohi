@@ -228,7 +228,7 @@ ul, ol { padding: 0; list-style: none; }
 @media (max-width: 599px) {
   :root { --gutter: 20px; --section: 72px; }
   .site-header__inner { padding-block: 20px; }
-  .site-nav { gap: 4px 20px; font-size: 14px; }
+  .site-nav { gap: 4px 20px; font-size: 14px; width: 100%; justify-content: center; }
   .hero { padding-top: 24px; gap: 40px; }
   .hero__visual { height: 360px; }
   .heading { margin-bottom: 40px; }
@@ -474,8 +474,9 @@ ul, ol { padding: 0; list-style: none; }
 .js .seq .ink-line, .js .seq .concept-a__body, .js .seq .concept-a__figure { opacity: 0; }
 .js .seq.is-in .ink-line { animation: ink-soft 2s cubic-bezier(0.33, 0, 0.2, 1) 0.2s both; }
 .js .seq.is-in .ink-line + .ink-line { animation-delay: 0.9s; }
-.js .seq.is-in .concept-a__body { animation: quiet-in 1.4s ease 1.5s both; }
-.js .seq.is-in .concept-a__figure { animation: quiet-in 1.4s ease 2.2s both; }
+/* 2行目から本文までの間隔は、ファーストビュー（静かな夜。→ リード文）と同じ1.3秒 */
+.js .seq.is-in .concept-a__body { animation: quiet-in 1.4s ease 2.2s both; }
+.js .seq.is-in .concept-a__figure { animation: quiet-in 1.4s ease 2.9s both; }
 
 /* 中身を順番に出す（カードは左から、手紙は一行ずつ）。--i は JS で振る */
 .letter__line { display: block; }
