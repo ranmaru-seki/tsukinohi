@@ -1,58 +1,91 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Photo from '../components/Photo.astro';
-import SectionHeading from '../components/SectionHeading.astro';
-import MenuList from '../components/MenuList.astro';
 import ShopInfo from '../components/ShopInfo.astro';
-import { shop, seats } from '../data/site';
+import { menu, seats } from '../data/site';
 ---
 <BaseLayout description="18時から26時まで開いている、夜だけの喫茶店「月ノ灯」。約千冊の本と、夜に飲みやすい珈琲で、ひとりの時間をゆっくりと。">
-  <section class="container hero">
-    <div class="hero__visual">
-      <Photo label="キャンドルの灯るテーブルと珈琲" src="/images/hero-night.webp" position="50% 90%" eager />
+  <!-- ファーストビュー：写真を背景に、縦書きの文字を浮かべる -->
+  <section class="hero-a">
+    <div class="hero-a__bg" aria-hidden="true">
+      <img src="/images/hero-night.webp" alt="" loading="eager" decoding="async" />
     </div>
-    <div class="hero__body">
-      <svg class="hero__moon" aria-hidden="true" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"></path></svg>
-      <h1 class="hero__title">本と珈琲と、<br />静かな夜。</h1>
-      <p class="hero__lead">仕事帰りに、眠れない夜に。ひとりで過ごすための、夜だけの喫茶店です。</p>
-      <p class="hero__open"><span>OPEN</span>{shop.hours.replace('〜', ' – ')}</p>
-    </div>
-  </section>
-
-  <section class="band section concept-bg">
-    <div class="concept-bg__photo" aria-hidden="true">
-      <Photo label="シャンデリアと灯りに照らされた本棚" src="/images/concept.webp" position="50% 60%" />
-    </div>
-    <div class="container concept">
-      <p class="heading__en">CONCEPT</p>
-      <h2 class="concept__title">会話よりも、ページをめくる音を。</h2>
-      <p>店内にはおよそ千冊の本があり、どれでも自由に読めます。<br />おしゃべりは控えめに。ひとりの時間を、ゆっくり楽しんでください。</p>
-      <a href="/books/" class="btn">本と過ごし方</a>
+    <div class="container hero-a__inner">
+      <div class="hero-a__copy">
+        <h1 class="hero-a__title vertical">本と珈琲と、<br />静かな夜。</h1>
+        <p class="hero-a__lead vertical">仕事帰りに、眠れない夜に。<br />ひとりで過ごすための、<br />夜だけの喫茶店です。</p>
+        <p class="hero-a__hours vertical">夜六時から、深夜二時まで</p>
+      </div>
     </div>
   </section>
+  <p class="nombre" aria-hidden="true">1</p>
 
-  <section class="container section">
-    <SectionHeading en="MENU" title="お品書き" />
-    <MenuList />
-    <div class="section-more"><a href="/menu/" class="btn">お品書きをすべて見る</a></div>
+  <div class="container"><div class="page-rule"></div></div>
+  <section class="container vsec">
+    <div class="concept-a__text">
+      <h2 class="concept-a__title vertical">会話よりも、<br />ページをめくる音を。</h2>
+      <p class="concept-a__body vertical">店内にはおよそ千冊の本があり、どれでも自由に読めます。おしゃべりは控えめに。ひとりの時間を、ゆっくり楽しんでください。</p>
+    </div>
+    <figure class="concept-a__figure">
+      <div class="concept-a__photo">
+        <Photo label="シャンデリアと灯りに照らされた本棚" src="/images/concept.webp" position="60% 60%" />
+      </div>
+      <figcaption class="figcaption">店内には、およそ千冊の本。</figcaption>
+      <a href="/books/" class="text-link">本と過ごし方を見る</a>
+    </figure>
   </section>
+  <p class="nombre" aria-hidden="true">2</p>
 
-  <section class="band section">
-    <div class="container">
-      <SectionHeading en="SEATS" title="お席" />
-      <div class="card-grid">
+  <div class="container"><div class="page-rule"></div></div>
+  <section class="container vsec" aria-labelledby="menu-title">
+    <h2 id="menu-title" class="vsec__title vertical">お品書き</h2>
+    <div class="vsec__body">
+      <div class="toc">
+        {menu.map((group) => (
+          <div>
+            <h3 class="toc__title">{group.title}</h3>
+            <ul>
+              {group.items.slice(0, 3).map((item) => (
+                <li class="toc__item">
+                  <span>{item.name}</span>
+                  <span class="toc__leader" aria-hidden="true"></span>
+                  <span class="toc__price">{item.price}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+      <a href="/menu/" class="text-link" style="align-self: flex-start">お品書きをすべて見る</a>
+    </div>
+  </section>
+  <p class="nombre" aria-hidden="true">3</p>
+
+  <div class="container"><div class="page-rule"></div></div>
+  <section class="container vsec" aria-labelledby="seats-title">
+    <h2 id="seats-title" class="vsec__title vertical">お席</h2>
+    <div class="vsec__body">
+      <div class="seat-grid">
         {seats.map((seat) => (
-          <article class="card">
-            <div class="card__photo"><Photo label={seat.name} src={seat.src} /></div>
-            <h3 class="card__title">{seat.name}</h3>
-            <p class="card__text">{seat.text}</p>
-          </article>
+          <figure class="seat">
+            <div class="seat__photo"><Photo label={seat.name} src={seat.src} /></div>
+            <figcaption>
+              <span class="seat__name">{seat.name}</span>
+              <span class="seat__text">{seat.text}</span>
+            </figcaption>
+          </figure>
         ))}
       </div>
     </div>
   </section>
+  <p class="nombre" aria-hidden="true">4</p>
 
-  <section class="container section">
-    <ShopInfo />
+  <div class="container"><div class="page-rule"></div></div>
+  <section class="container vsec" aria-labelledby="info-title">
+    <h2 id="info-title" class="vsec__title vertical">ご案内</h2>
+    <div class="vsec__body">
+      <ShopInfo />
+    </div>
   </section>
+  <p class="nombre" aria-hidden="true">5</p>
 </BaseLayout>
