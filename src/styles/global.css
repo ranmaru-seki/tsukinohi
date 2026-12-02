@@ -403,9 +403,12 @@ ul, ol { padding: 0; list-style: none; }
   .page-a__title { font-size: 30px; letter-spacing: 0.2em; }
   .page-a__lead { margin-top: 40px; font-size: 13px; }
   .shelf-a__photo { height: 280px; }
-  .next-a__list { grid-template-columns: 1fr; }
-  .next-a__list li + li { border-left: 0; border-top: 1px solid var(--line); }
-  .next-a__link { padding: 16px 4px; }
+  /* スマホ：押せるとわかるよう、枠つきのボタンにして右に矢じるしの印を置く */
+  .next-a__list { grid-template-columns: 1fr; gap: 12px; border-block: 0; }
+  .next-a__list li + li { border-left: 0; }
+  .next-a__link { position: relative; padding: 16px 48px 16px 20px; background: var(--surface); border: 1px solid var(--line); border-radius: 4px; }
+  .next-a__link::after { content: ''; position: absolute; right: 22px; top: 50%; width: 9px; height: 9px; border-top: 1px solid var(--accent); border-right: 1px solid var(--accent); transform: translateY(-50%) rotate(45deg); }
+  .next-a__link:active { background: #353a44; }
 }
 
 
@@ -454,11 +457,11 @@ ul, ol { padding: 0; list-style: none; }
 }
 .hero-a__line, .ink-line { display: block; -webkit-mask-size: 100% 250%; mask-size: 100% 250%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; animation: ink-soft 3s cubic-bezier(0.33, 0, 0.2, 1) 0.6s both; }
 .hero-a__line + .hero-a__line { animation-delay: 1.5s; }
-.hero-a__lead { animation: quiet-in 2s ease 3.6s both; }
+.hero-a__lead { animation: quiet-in 2s ease 2.8s both; }
 /* 下層ページの見出しは、リード文と同じくふわっと現れる */
 .page-a__title { animation: quiet-in 1.6s ease 0.5s both; }
 .page-a__lead { animation: quiet-in 1.6s ease 1.3s both; }
-.hero-a__hours { animation: quiet-in 2s ease 4.4s both; }
+.hero-a__hours { animation: quiet-in 2s ease 3.6s both; }
 
 .js .page-rule { transform: scaleX(0); transform-origin: right center; transition: transform 1.2s cubic-bezier(0.45, 0, 0.25, 1); }
 .js .page-rule.is-in { transform: scaleX(1); }
@@ -469,8 +472,8 @@ ul, ol { padding: 0; list-style: none; }
 .js .seq .ink-line, .js .seq .concept-a__body, .js .seq .concept-a__figure { opacity: 0; }
 .js .seq.is-in .ink-line { animation: ink-soft 2s cubic-bezier(0.33, 0, 0.2, 1) 0.2s both; }
 .js .seq.is-in .ink-line + .ink-line { animation-delay: 0.9s; }
-.js .seq.is-in .concept-a__body { animation: quiet-in 1.4s ease 2.2s both; }
-.js .seq.is-in .concept-a__figure { animation: quiet-in 1.4s ease 2.9s both; }
+.js .seq.is-in .concept-a__body { animation: quiet-in 1.4s ease 1.5s both; }
+.js .seq.is-in .concept-a__figure { animation: quiet-in 1.4s ease 2.2s both; }
 
 /* 中身を順番に出す（カードは左から、手紙は一行ずつ）。--i は JS で振る */
 .letter__line { display: block; }
