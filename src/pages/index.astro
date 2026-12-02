@@ -40,21 +40,30 @@ import { menu, seats } from '../data/site';
   <section class="container vsec" aria-labelledby="menu-title">
     <h2 id="menu-title" class="vsec__title vertical">お品書き</h2>
     <div class="vsec__body">
-      <div class="toc">
-        {menu.map((group) => (
-          <div>
-            <h3 class="toc__title">{group.title}</h3>
-            <ul>
-              {group.items.slice(0, 3).map((item) => (
-                <li class="toc__item">
-                  <span>{item.name}</span>
-                  <span class="toc__leader" aria-hidden="true"></span>
-                  <span class="toc__price">{item.price}</span>
-                </li>
+      <!-- 店の壁に掛けた黒板のメニューボード -->
+      <div class="menu-board">
+        <div class="menu-board__frame">
+          <div class="menu-board__surface">
+            <p class="menu-board__head">夜のお品書き</p>
+            <div class="menu-board__grid">
+              {menu.map((group) => (
+                <div>
+                  <h3 class="menu-board__group">{group.title}</h3>
+                  <ul>
+                    {group.items.slice(0, 3).map((item) => (
+                      <li class="menu-board__item">
+                        <span>{item.name}</span>
+                        <span class="menu-board__leader" aria-hidden="true"></span>
+                        <span class="menu-board__price">{item.price}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               ))}
-            </ul>
+            </div>
+            <p class="menu-board__note">ご注文は、深夜一時半まで。</p>
           </div>
-        ))}
+        </div>
       </div>
       <a href="/menu/" class="text-link" style="align-self: flex-start">お品書きをすべて見る</a>
     </div>
