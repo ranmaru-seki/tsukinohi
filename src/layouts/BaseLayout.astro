@@ -53,6 +53,14 @@ const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
         if (!document.documentElement.classList.contains('js')) return;
         var targets = document.querySelectorAll('main .page-rule, main > section.container, main > nav.next-a, main > p.nombre');
         targets.forEach(function (el) { if (!el.classList.contains('page-rule')) el.classList.add('reveal'); });
+        // カード類は左から順番に、手紙は右の行から一行ずつ
+        var groups = document.querySelectorAll('main .toc--cards, main .seat-grid, main .colophon-wrap, main .letter');
+        groups.forEach(function (g) {
+          g.classList.add('stagger');
+          var items = g.classList.contains('letter') ? g.querySelectorAll('.letter__line') : g.children;
+          Array.prototype.forEach.call(items, function (el, i) { el.style.setProperty('--i', i); });
+        });
+        targets = Array.prototype.slice.call(targets).concat(Array.prototype.slice.call(groups));
         var io = new IntersectionObserver(function (entries) {
           entries.forEach(function (e) {
             if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
