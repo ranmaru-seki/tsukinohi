@@ -353,7 +353,8 @@ ul, ol { padding: 0; list-style: none; }
 .toc__note { margin-top: -4px; padding-bottom: 4px; font-size: 13px; color: var(--text-sub); line-height: 1.7; }
 
 /* 本棚 */
-.shelf-a { display: flex; flex-wrap: wrap; gap: 32px 40px; align-items: flex-start; }
+/* 右の一覧を、左の写真の高さに対して上下中央にそろえる */
+.shelf-a { display: flex; flex-wrap: wrap; gap: 32px 40px; align-items: center; }
 .shelf-a__figure { margin: 0; flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
 .shelf-a__photo { height: 440px; }
 .shelf-a__list { flex: 1.2 1 340px; min-width: 0; }
