@@ -401,45 +401,9 @@ ul, ol { padding: 0; list-style: none; }
 }
 
 
-/* =========================================================
-   トップのお品書き：壁に掛けた黒板
-   少し傾け、手書きの線・落書き・消し跡で「人が書いた黒板」に寄せる
-   ========================================================= */
-.menu-board { position: relative; padding-top: 46px; max-width: 900px; }
-.menu-board__string { position: absolute; top: 0; left: 0; width: 100%; height: 48px; }
-.menu-board__nail { position: absolute; top: -3px; left: 50%; width: 8px; height: 8px; margin-left: -4px; border-radius: 50%; background: #8a7f6e; }
-.menu-board__frame {
-  position: relative; padding: 11px; border-radius: 3px; transform: rotate(-0.6deg);
-  background: #6a5038;
-  box-shadow: inset 0 0 0 2px #574130, 0 16px 28px rgba(0, 0, 0, 0.35);
-}
-.menu-board__surface {
-  position: relative; overflow: hidden;
-  background: #232a25; color: #ece8dd; padding: 34px 40px 26px;
-  font-family: 'Klee One', var(--font); text-shadow: 0 0 1px rgba(236, 232, 221, 0.45);
-}
-.menu-board__grid { position: relative; display: grid; grid-template-columns: 1fr 1fr 1.35fr; gap: 26px 40px; }
-.menu-board__col--2 { transform: translateY(6px) rotate(0.5deg); }
-.menu-board__col--3 { transform: translateY(-3px) rotate(-0.4deg); }
-.menu-board__group { position: relative; display: inline-block; margin-bottom: 12px; font-size: 18px; font-weight: 600; color: #ead9a3; letter-spacing: 0.12em; }
-.menu-board__underline { position: absolute; left: -2px; right: -6px; bottom: -6px; width: calc(100% + 8px); height: 8px; color: rgba(234, 217, 163, 0.7); }
-.menu-board__item { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-block: 4px; font-size: 15px; }
-.menu-board__price { white-space: nowrap; }
-.menu-board__note { position: relative; margin-top: 22px; display: flex; justify-content: flex-end; align-items: center; gap: 6px; font-size: 13px; color: rgba(236, 232, 221, 0.78); transform: rotate(-1.2deg); }
-.menu-board__moon { width: 18px; height: 18px; color: #ead9a3; }
-
-@media (max-width: 599px) {
-  .menu-board { padding-top: 38px; }
-  .menu-board__string { height: 40px; }
-  .menu-board__frame { padding: 8px; transform: rotate(-0.4deg); }
-  .menu-board__surface { padding: 24px 18px 20px; }
-  .menu-board__col--2, .menu-board__col--3 { transform: none; }
-  .menu-board__grid { grid-template-columns: 1fr; }
-}
 
 /* 手紙：iPad以下は横書きの便箋に */
 @media (max-width: 1023px) {
-  .menu-board__grid { grid-template-columns: 1fr 1fr; }
   .letter {
     writing-mode: horizontal-tb; height: auto; width: 100%; max-width: 640px; padding: 28px 28px;
   }
@@ -448,6 +412,4 @@ ul, ol { padding: 0; list-style: none; }
 }
 @media (max-width: 599px) {
   .letter { --line-gap: 34px; font-size: 15px; letter-spacing: 0.04em; padding: 22px 16px; }
-  /* 上のiPad用の2列指定より後ろに置いて、スマホでは1列にする */
-  .menu-board__grid { grid-template-columns: 1fr; }
 }
