@@ -3,7 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
 import Photo from '../../components/Photo.astro';
 import NextLinks from '../../components/NextLinks.astro';
-import { shelves, rules } from '../../data/site';
+import { shelves } from '../../data/site';
 ---
 <BaseLayout title="本と過ごし方" description="月ノ灯の本棚と、静かな夜を過ごすためのお約束。店内の本はどれでも自由に読めます。">
   <PageHero title="本と過ごし方" image="/images/concept.webp" position="60% 60%" lines={['店内には、およそ千冊の本があります。', 'どれでも自由に手にとって、', '席でゆっくりどうぞ。']} />
@@ -33,21 +33,17 @@ import { shelves, rules } from '../../data/site';
   <p class="nombre" aria-hidden="true">1</p>
 
   <div class="container"><div class="page-rule"></div></div>
-  <section class="container rules-card-wrap" aria-labelledby="rules-title">
-    <!-- 二重の細い枠線で囲んだカードに、縦組みで -->
-    <div class="rules-card">
-      <div class="rules-card__inner">
-        <h2 id="rules-title" class="rules-card__title">静かな夜のための、<br />四つのお約束</h2>
-        <ul class="rules-card__list">
-          {rules.map((rule) => (
-            <li class="rules-card__item">
-              <h3 class="rules-card__name">{rule.title}</h3>
-              <p class="rules-card__text">{rule.text}</p>
-            </li>
-          ))}
-        </ul>
-        <p class="rules-card__sign">月ノ灯 店主</p>
-      </div>
+  <section class="container letter-wrap" aria-labelledby="rules-title">
+    <h2 id="rules-title" class="visually-hidden">お約束</h2>
+    <!-- 店主からの手紙。便箋の罫線に、手書き風の文字で -->
+    <div class="letter">
+      <p class="letter__to">ご来店のみなさまへ</p>
+      <p>ここは、本を読む人のための店です。</p>
+      <p>会話はささやく程度に、お電話は階段の踊り場でお願いします。</p>
+      <p>静かに過ごしていただくため、ご来店は二名様までとさせてください。</p>
+      <p>店内の本はどれでも自由に。読み終えたら、元の棚へ戻していただけると助かります。</p>
+      <p>どうぞ、ゆっくりしていってください。</p>
+      <p class="letter__from">月ノ灯 店主</p>
     </div>
   </section>
   <p class="nombre" aria-hidden="true">2</p>

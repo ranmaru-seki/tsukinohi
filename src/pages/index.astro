@@ -40,29 +40,37 @@ import { menu, seats } from '../data/site';
   <section class="container vsec" aria-labelledby="menu-title">
     <h2 id="menu-title" class="vsec__title vertical">お品書き</h2>
     <div class="vsec__body">
-      <!-- 店の壁に掛けた黒板のメニューボード -->
+      <!-- 店の壁に掛けた黒板。手書きのゆらぎ・落書き・消し跡で、作り込みすぎない雰囲気に -->
       <div class="menu-board">
-        <span class="menu-board__nails" aria-hidden="true"></span>
+        <svg class="menu-board__string" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true">
+          <polyline points="12,10 50,0.6 88,10" fill="none" stroke="rgba(230,223,208,0.4)" stroke-width="0.6" vector-effect="non-scaling-stroke" />
+        </svg>
+        <span class="menu-board__nail" aria-hidden="true"></span>
         <div class="menu-board__frame">
           <div class="menu-board__surface">
-            <p class="menu-board__head">夜のお品書き</p>
+            <span class="menu-board__smudge" aria-hidden="true"></span>
             <div class="menu-board__grid">
-              {menu.map((group) => (
-                <div>
-                  <h3 class="menu-board__group">{group.title}</h3>
+              {menu.map((group, gi) => (
+                <div class={`menu-board__col menu-board__col--${gi + 1}`}>
+                  <h3 class="menu-board__group">
+                    {group.title}
+                    <svg class="menu-board__underline" viewBox="0 0 120 8" preserveAspectRatio="none" aria-hidden="true"><path d="M1 5 C 20 2, 40 7, 62 4 S 100 2, 119 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" vector-effect="non-scaling-stroke" /></svg>
+                  </h3>
                   <ul>
                     {group.items.slice(0, 3).map((item) => (
                       <li class="menu-board__item">
                         <span>{item.name}</span>
-                        <span class="menu-board__leader" aria-hidden="true"></span>
-                        <span class="menu-board__price">{item.price}</span>
+                        <span class="menu-board__price">{item.price.replace('¥', '')}円</span>
                       </li>
                     ))}
                   </ul>
                 </div>
               ))}
             </div>
-            <p class="menu-board__note">ご注文は、深夜一時半まで。</p>
+            <p class="menu-board__note">
+              <svg class="menu-board__moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 14.5A6.5 6.5 0 1 1 9.5 6a5.2 5.2 0 0 0 7.5 8.5z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              ご注文は、深夜一時半まで
+            </p>
           </div>
         </div>
       </div>
