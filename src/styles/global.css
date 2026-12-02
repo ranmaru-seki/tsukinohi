@@ -257,7 +257,8 @@ ul, ol { padding: 0; list-style: none; }
 .hero-a { position: relative; overflow: hidden; min-height: 760px; display: flex; align-items: center; }
 .hero-a__bg { position: absolute; inset: 0; }
 .hero-a__bg img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 78%; }
-.hero-a::after { content: ''; position: absolute; inset: 0; background: rgba(29, 31, 38, 0.55); }
+/* 縦書きの文字が乗る右側だけ少し濃くして、写真の上でも読めるようにする */
+.hero-a::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to left, rgba(29, 31, 38, 0.86) 0%, rgba(29, 31, 38, 0.6) 42%, rgba(29, 31, 38, 0.42) 100%); }
 .hero-a__inner { position: relative; z-index: 1; width: 100%; display: flex; flex-direction: row-reverse; padding-block: 72px; text-shadow: 0 1px 14px rgba(0, 0, 0, 0.55); }
 .hero-a__copy { display: flex; flex-direction: row-reverse; gap: 32px; }
 .hero-a__title { font-size: clamp(40px, 5vw, 64px); font-weight: 600; letter-spacing: 0.25em; line-height: 1.8; }
@@ -285,7 +286,7 @@ ul, ol { padding: 0; list-style: none; }
 .toc__price { white-space: nowrap; }
 
 /* お席：横長の写真＋下に説明 */
-.seat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 32px 24px; }
+.seat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 32px 24px; }
 .seat { margin: 0; display: flex; flex-direction: column; gap: 14px; }
 .seat__photo { aspect-ratio: 3 / 2; }
 .seat__name { display: block; font-size: 18px; font-weight: 600; letter-spacing: 0.2em; }
@@ -308,6 +309,7 @@ ul, ol { padding: 0; list-style: none; }
 }
 @media (max-width: 599px) {
   .hero-a { min-height: 580px; }
+  .hero-a::after { background: rgba(29, 31, 38, 0.66); }
   .hero-a__inner { justify-content: center; padding-block: 48px; }
   .hero-a__copy { gap: 18px; }
   .hero-a__title { font-size: 32px; letter-spacing: 0.2em; }
@@ -315,6 +317,8 @@ ul, ol { padding: 0; list-style: none; }
   .hero-a__hours { margin-top: 120px; font-size: 12px; }
   .vsec { gap: 24px; padding-block: 40px 8px; }
   .vsec__title, .concept-a__title { font-size: 24px; }
+  /* スマホでは縦書き見出しが右に1列だけ残って空白ができるので、横書きにする */
+  .vsec__title { writing-mode: horizontal-tb; width: 100%; letter-spacing: 0.2em; }
   .concept-a__text { gap: 24px; }
   .concept-a__body { margin-top: 32px; height: 300px; font-size: 15px; }
   .concept-a__photo { height: 260px; }
