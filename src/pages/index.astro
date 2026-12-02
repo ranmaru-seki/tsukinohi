@@ -41,9 +41,9 @@ import { menu, seats } from '../data/site';
     <h2 id="menu-title" class="vsec__title vertical">お品書き</h2>
     <div class="vsec__body">
       <!-- /menu/ と同じ目次風の一覧（各区分の先頭3品） -->
-      <div class="toc">
+      <div class="toc toc--cards">
         {menu.map((group) => (
-          <div>
+          <div class="toc__card">
             <h3 class="toc__title">{group.title}</h3>
             <ul>
               {group.items.slice(0, 3).map((item) => (

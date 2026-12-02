@@ -413,3 +413,10 @@ ul, ol { padding: 0; list-style: none; }
 @media (max-width: 599px) {
   .letter { --line-gap: 34px; font-size: 15px; letter-spacing: 0.04em; padding: 22px 16px; }
 }
+
+/* トップのお品書き：区分ごとにカードの二重枠で囲む（ご案内の奥付と同じテイスト） */
+.toc--cards { gap: 20px; }
+.toc__card { border: 1px solid var(--line); outline: 1px solid rgba(230, 223, 208, 0.06); outline-offset: -8px; background: #262930; padding: 28px 28px 22px; }
+@media (max-width: 599px) {
+  .toc__card { padding: 22px 20px 16px; }
+}
