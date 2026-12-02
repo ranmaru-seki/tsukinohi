@@ -366,7 +366,7 @@ ul, ol { padding: 0; list-style: none; }
 .shelf-a__text { font-size: 14px; color: var(--text-sub); }
 
 /* お約束 */
-.rules-a { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0 40px; }
+.rules-a { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 0 40px; }
 .rules-a__item { padding-block: 18px; border-top: 1px solid var(--line); }
 .rules-a__title { font-size: 18px; font-weight: 600; color: var(--accent); letter-spacing: 0.12em; line-height: 1.7; }
 .rules-a__text { font-size: 14px; color: var(--text-sub); }
