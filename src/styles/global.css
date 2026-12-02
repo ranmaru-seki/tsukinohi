@@ -362,14 +362,13 @@ ul, ol { padding: 0; list-style: none; }
 .shelf-a__title { font-size: 18px; font-weight: 600; letter-spacing: 0.12em; line-height: 1.7; }
 .shelf-a__text { font-size: 14px; color: var(--text-sub); }
 
-/* お約束：店主からの手紙。便箋の罫線に手書き風の文字（PCは縦書き） */
+/* お約束：店主からの手紙。手書き風の文字で（PCは縦書き） */
 .letter-wrap { padding-block: 56px 8px; display: flex; justify-content: center; }
 .letter {
   --line-gap: 40px;
   writing-mode: vertical-rl; height: 400px; max-width: 100%; overflow-x: auto;
-  padding: 36px 40px; border: 1px solid var(--line);
+  padding: 48px 56px; border: 1px solid var(--line); outline: 1px solid rgba(230, 223, 208, 0.08); outline-offset: -10px;
   font-family: 'Klee One', var(--font); font-size: 16px; line-height: var(--line-gap); letter-spacing: 0.12em; color: var(--text);
-  background: repeating-linear-gradient(to left, transparent 0 calc(var(--line-gap) - 1px), rgba(230, 223, 208, 0.08) calc(var(--line-gap) - 1px) var(--line-gap)) right 40px top 0 / 100% 100% no-repeat;
 }
 .letter p + p { margin-right: 0; }
 .letter__to { color: var(--text-sub); margin-left: var(--line-gap); }
@@ -418,9 +417,7 @@ ul, ol { padding: 0; list-style: none; }
   background: #232a25; color: #ece8dd; padding: 34px 40px 26px;
   font-family: 'Klee One', var(--font); text-shadow: 0 0 1px rgba(236, 232, 221, 0.45);
 }
-/* 黒板消しで消した跡 */
-.menu-board__smudge { position: absolute; right: 6%; top: 10%; width: 38%; height: 32%; border-radius: 50%; background: rgba(236, 232, 221, 0.035); transform: rotate(-8deg); pointer-events: none; }
-.menu-board__grid { position: relative; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 26px 44px; }
+.menu-board__grid { position: relative; display: grid; grid-template-columns: 1fr 1fr 1.35fr; gap: 26px 40px; }
 .menu-board__col--2 { transform: translateY(6px) rotate(0.5deg); }
 .menu-board__col--3 { transform: translateY(-3px) rotate(-0.4deg); }
 .menu-board__group { position: relative; display: inline-block; margin-bottom: 12px; font-size: 18px; font-weight: 600; color: #ead9a3; letter-spacing: 0.12em; }
@@ -436,13 +433,14 @@ ul, ol { padding: 0; list-style: none; }
   .menu-board__frame { padding: 8px; transform: rotate(-0.4deg); }
   .menu-board__surface { padding: 24px 18px 20px; }
   .menu-board__col--2, .menu-board__col--3 { transform: none; }
+  .menu-board__grid { grid-template-columns: 1fr; }
 }
 
 /* 手紙：iPad以下は横書きの便箋に */
 @media (max-width: 1023px) {
+  .menu-board__grid { grid-template-columns: 1fr 1fr; }
   .letter {
     writing-mode: horizontal-tb; height: auto; width: 100%; max-width: 640px; padding: 28px 28px;
-    background: repeating-linear-gradient(to bottom, transparent 0 calc(var(--line-gap) - 1px), rgba(230, 223, 208, 0.08) calc(var(--line-gap) - 1px) var(--line-gap)) left 0 top 28px / 100% 100% no-repeat;
   }
   .letter__to { margin-left: 0; margin-bottom: var(--line-gap); }
   .letter__from { margin-right: 0; margin-top: var(--line-gap); }

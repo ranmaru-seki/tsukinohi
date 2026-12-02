@@ -40,7 +40,7 @@ import { menu, seats } from '../data/site';
   <section class="container vsec" aria-labelledby="menu-title">
     <h2 id="menu-title" class="vsec__title vertical">お品書き</h2>
     <div class="vsec__body">
-      <!-- 店の壁に掛けた黒板。手書きのゆらぎ・落書き・消し跡で、作り込みすぎない雰囲気に -->
+      <!-- 店の壁に掛けた黒板。少しの傾きと手書きの線で、作り込みすぎない雰囲気に -->
       <div class="menu-board">
         <svg class="menu-board__string" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true">
           <polyline points="12,10 50,0.6 88,10" fill="none" stroke="rgba(230,223,208,0.4)" stroke-width="0.6" vector-effect="non-scaling-stroke" />
@@ -48,7 +48,6 @@ import { menu, seats } from '../data/site';
         <span class="menu-board__nail" aria-hidden="true"></span>
         <div class="menu-board__frame">
           <div class="menu-board__surface">
-            <span class="menu-board__smudge" aria-hidden="true"></span>
             <div class="menu-board__grid">
               {menu.map((group, gi) => (
                 <div class={`menu-board__col menu-board__col--${gi + 1}`}>
