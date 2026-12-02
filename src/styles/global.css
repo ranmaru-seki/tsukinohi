@@ -370,7 +370,7 @@ ul, ol { padding: 0; list-style: none; }
 .rules-card__list { writing-mode: vertical-rl; height: 340px; display: flex; flex-direction: column; gap: 32px; }
 .rules-card__item { padding-left: 32px; border-left: 1px solid rgba(80, 70, 58, 0.22); }
 .rules-card__item:last-child { padding-left: 0; border-left: 0; }
-.rules-card__name { font-size: 17px; font-weight: 600; color: #7a5232; letter-spacing: 0.15em; line-height: 1.9; }
+.rules-card__name { font-size: 17px; font-weight: 600; color: #6a4529; letter-spacing: 0.15em; line-height: 1.9; }
 .rules-card__text { font-size: 14px; letter-spacing: 0.08em; line-height: 2; }
 .rules-card__sign { writing-mode: vertical-rl; align-self: flex-end; font-size: 13px; color: #5e564b; letter-spacing: 0.2em; }
 
