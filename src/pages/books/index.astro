@@ -6,7 +6,7 @@ import NextLinks from '../../components/NextLinks.astro';
 import { shelves, rules } from '../../data/site';
 ---
 <BaseLayout title="本と過ごし方" description="月ノ灯の本棚と、静かな夜を過ごすためのお約束。店内の本はどれでも自由に読めます。">
-  <PageHero title="本と過ごし方" text="店内にはおよそ千冊の本があります。どれでも自由に手にとって、席でゆっくりどうぞ。" />
+  <PageHero title="本と過ごし方" image="/images/shelf-books.webp" position="50% 35%" text="店内にはおよそ千冊の本があります。どれでも自由に手にとって、席でゆっくりどうぞ。" />
 
   <div class="container"><div class="page-rule"></div></div>
   <section class="container vsec" aria-labelledby="shelf-title">
@@ -34,8 +34,9 @@ import { shelves, rules } from '../../data/site';
 
   <div class="container"><div class="page-rule"></div></div>
   <section class="container vsec" aria-labelledby="rules-title">
-    <h2 id="rules-title" class="vsec__title vertical">静かな夜のための、お約束</h2>
+    <h2 id="rules-title" class="vsec__title vertical">お約束</h2>
     <div class="vsec__body">
+      <p class="menu-a__lead">静かな夜を、みなさんで気持ちよく過ごすための四つのお約束です。</p>
       <ul class="rules-a">
         {rules.map((rule) => (
           <li class="rules-a__item">

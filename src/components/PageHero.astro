@@ -1,20 +1,28 @@
 ---
-// 下層ページの見出し。トップと同じく、右から縦組みで読ませる
+// 下層ページの見出し。トップと同じく写真を背景に、右から縦組みで読ませる
 interface Props {
   title: string;
   text?: string;
+  /** 背景写真（public/images/ 以下） */
+  image: string;
+  position?: string;
 }
-const { title, text } = Astro.props;
+const { title, text, image, position = '50% 50%' } = Astro.props;
 ---
-<section class="container page-a">
-  <nav class="breadcrumb-a" aria-label="パンくずリスト">
-    <ol>
-      <li><a href="/">トップ</a></li>
-      <li aria-current="page">{title}</li>
-    </ol>
-  </nav>
-  <div class="page-a__head">
-    <h1 class="page-a__title">{title}</h1>
-    {text && <p class="page-a__lead">{text}</p>}
+<section class="page-a">
+  <div class="page-a__bg" aria-hidden="true">
+    <img src={image} alt="" decoding="async" style={`object-position: ${position}`} />
+  </div>
+  <div class="container page-a__inner">
+    <div class="page-a__head">
+      <h1 class="page-a__title">{title}</h1>
+      {text && <p class="page-a__lead">{text}</p>}
+    </div>
   </div>
 </section>
+<nav class="container breadcrumb-a" aria-label="パンくずリスト">
+  <ol>
+    <li><a href="/">トップ</a></li>
+    <li aria-current="page">{title}</li>
+  </ol>
+</nav>
