@@ -16,6 +16,12 @@ const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
 <html lang="ja">
   <head>
     <meta charset="utf-8" />
+    <script is:inline>
+      // 動きを減らす設定でなければ、スクロールで現れる演出を有効にする
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+        document.documentElement.classList.add('js');
+      }
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
@@ -42,5 +48,18 @@ const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
       <slot />
     </main>
     <Footer />
+    <script is:inline>
+      (function () {
+        if (!document.documentElement.classList.contains('js')) return;
+        var targets = document.querySelectorAll('main .page-rule, main > section.container, main > nav.next-a, main > p.nombre');
+        targets.forEach(function (el) { if (!el.classList.contains('page-rule')) el.classList.add('reveal'); });
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+          });
+        }, { rootMargin: '0px 0px -12% 0px' });
+        targets.forEach(function (el) { io.observe(el); });
+      })();
+    </script>
   </body>
 </html>

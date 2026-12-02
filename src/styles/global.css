@@ -426,3 +426,28 @@ ul, ol { padding: 0; list-style: none; }
 @media (max-width: 599px) {
   .vsec.vsec--first { padding-top: 64px; }
 }
+
+/* =========================================================
+   アニメーション
+   ・ページを開いたとき：写真の灯りがゆっくり落ち着き、縦書きの見出しが上から書かれていく
+   ・スクロール：区切り線が右から左へ（縦組みを読む向き）引かれ、本文がそっと浮かぶ
+   ・JSが動いたときだけ（html.js）隠すので、JSなしでも内容はすべて見える
+   ========================================================= */
+@keyframes lamp-settle { from { transform: scale(1.06); filter: brightness(0.45); } to { transform: scale(1); filter: brightness(1); } }
+@keyframes ink-down { from { clip-path: inset(-24px -24px 100% -24px); } to { clip-path: inset(-24px -24px -24px -24px); } }
+@keyframes quiet-in { from { opacity: 0; } to { opacity: 1; } }
+
+.hero-a__bg img, .page-a__bg img { animation: lamp-settle 2.6s cubic-bezier(0.22, 0.61, 0.36, 1) both; }
+.hero-a__title, .page-a__title { animation: ink-down 1.8s cubic-bezier(0.45, 0, 0.25, 1) 0.4s both; }
+.hero-a__lead, .page-a__lead { animation: quiet-in 1.4s ease 1.9s both; }
+.hero-a__hours { animation: quiet-in 1.4s ease 2.6s both; }
+
+.js .page-rule { transform: scaleX(0); transform-origin: right center; transition: transform 1.2s cubic-bezier(0.45, 0, 0.25, 1); }
+.js .page-rule.is-in { transform: scaleX(1); }
+.js .reveal { opacity: 0; transition: opacity 1.1s ease 0.25s; }
+.js .reveal.is-in { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-a__bg img, .page-a__bg img, .hero-a__title, .page-a__title, .hero-a__lead, .page-a__lead, .hero-a__hours { animation: none; }
+  .js .page-rule, .js .reveal { transform: none; opacity: 1; }
+}
